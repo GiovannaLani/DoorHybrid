@@ -24,14 +24,14 @@ public class GroupController : MonoBehaviour
         if (!passDoor && transform.position.x < -1)
         {
             passDoor = true;
-            numGroup--;
         }
-        if (transform.position.x < -40)
+        if (transform.position.x < -25)
         {
             foreach (var member in groupMembers)
             {
                 member.canDestroy = true;
             }
+            numGroup--;
             Destroy(gameObject);
         }
     }

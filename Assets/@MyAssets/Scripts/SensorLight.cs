@@ -72,7 +72,6 @@ public class SensorLight : MonoBehaviour
             RaycastHit hit;
             float hitDistance = length;
 
-            Debug.DrawRay(startPoint.position, worldDirection.normalized * length, Color.red, 20);
 
             if (Physics.Raycast(startPoint.position, worldDirection.normalized, out hit, length, obstacleLayer))
             {
@@ -86,6 +85,13 @@ public class SensorLight : MonoBehaviour
                 colors[i * 2 + 1] = normalColor;
                 colors[i * 2 + 2] = normalColor;
             }
+
+            Debug.DrawRay(
+    startPoint.position,
+    worldDirection.normalized * hitDistance,
+    Color.blue,
+    20
+);
 
             Vector3 baseVertex = new Vector3(x, 0, 0);
             Vector3 hitVertex = new Vector3(x, -hitDistance, 0);

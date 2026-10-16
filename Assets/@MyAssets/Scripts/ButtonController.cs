@@ -14,7 +14,7 @@ public class ButtonController : MonoBehaviour
     {
         if (active)
         {
-            if (GroupController.numGroup >= 5)
+            if (GroupController.numGroup >= 4)
             {
                 button.interactable = false;
             }
@@ -36,8 +36,8 @@ public class ButtonController : MonoBehaviour
     {
         clicked = true;
         button.interactable = false;
-        yield return new WaitForSeconds(0.5f);
-        button.interactable = true;
+        yield return new WaitForSeconds(1f);
+        if (GroupController.numGroup < 4)  button.interactable = true;
         clicked = false;
     }
 }

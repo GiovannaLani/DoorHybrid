@@ -43,6 +43,17 @@ public class CloseOpenDoor : MonoBehaviour
 
     private bool isBroken = false;
 
+    private bool simulationInitialized = false;
+
+    private IEnumerator StartSimulation()
+    {
+        StopParticles(smoke, fire);
+
+        yield return new WaitForSeconds(2f);
+
+        simulationInitialized = true;
+    }
+
     private void Start()
     {
         StopParticles(smoke, fire);
@@ -50,9 +61,12 @@ public class CloseOpenDoor : MonoBehaviour
         prevDoorClosed = doorClosed;
         prevPersonWaiting = personWaiting;
 
-        #if UNITY_WEBGL && !UNITY_EDITOR
+#if UNITY_WEBGL && !UNITY_EDITOR
             Application.ExternalCall("handleMessageFromUnity", message);
-        #endif
+#endif
+
+        StartCoroutine(StartSimulation());
+
     }
 
     public void UpdateDoor(string messageBit)
@@ -88,7 +102,7 @@ public class CloseOpenDoor : MonoBehaviour
     {
         doorState = DoorState.STILL;
         motor.rotate = false;
-        StopIfPlaying(smoke);
+        StopSmokeDelay();
         NothingDoor();
     }
     private void HandleOpening(int bit1, int bit2)
@@ -111,7 +125,7 @@ public class CloseOpenDoor : MonoBehaviour
     {
         doorState = DoorState.STILL;
         motor.rotate = false;
-        StopIfPlaying(smoke);
+        StopSmokeDelay();
         StartFireDelay(bit1, bit2);
         NothingDoor();
     }
@@ -120,6 +134,17 @@ public class CloseOpenDoor : MonoBehaviour
     {
         if (ps.isPlaying)
             ps.Stop();
+    }
+
+    private void StopSmokeDelay()
+    {
+        if (smokeCoroutine != null)
+        {
+            StopCoroutine(smokeCoroutine);
+            smokeCoroutine = null;
+        }
+
+        StopIfPlaying(smoke);
     }
 
     private void StopParticles(params ParticleSystem[] systems)
@@ -131,6 +156,9 @@ public class CloseOpenDoor : MonoBehaviour
 
     private void StartSmokeDelay(int bit1, int bit2)
     {
+        if (!simulationInitialized)
+            return;
+
         if (smokeCoroutine == null)
             smokeCoroutine = StartCoroutine(SmokeDelay(bit1, bit2));
     }
@@ -140,12 +168,12 @@ public class CloseOpenDoor : MonoBehaviour
         if (condition)
             StartSmokeDelay(bit1, bit2);
         else
-            StopIfPlaying(smoke);
+            StopSmokeDelay();
     }
 
     private IEnumerator SmokeDelay(int bit1, int bit2)
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(2.5f);
         if ((bit1 == 1 && bit2 == 0 && doorState == DoorState.OPENING && doorOpened == 1)|| (bit1 == 0 && bit2 == 1 &&  doorState == DoorState.CLOSING && doorClosed == 1))
         {
             if (!smoke.isPlaying)

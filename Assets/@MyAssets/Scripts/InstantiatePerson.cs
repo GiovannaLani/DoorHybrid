@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class InstantiatePerson : MonoBehaviour
 {
@@ -24,6 +25,7 @@ public class InstantiatePerson : MonoBehaviour
         manualButton.transform.parent.GetComponent<ButtonController>().active = true;
         manualButton.interactable = true;
     }
+
     public void PersonEnter()
     {
         int groupSize = Random.Range(1, 5); 
@@ -165,7 +167,7 @@ public class InstantiatePerson : MonoBehaviour
 
         while (true)
         {
-            while (GroupController.numGroup >= 5)
+            while (GroupController.numGroup >= 4)
             {
                 yield return null;
             }
@@ -177,14 +179,14 @@ public class InstantiatePerson : MonoBehaviour
                 for (int i = 0; i < fastGroupCount; i++)
                 {
                     PersonEnter();
-                    float fastDelay = Random.Range(0.5f, 2.5f);
+                    float fastDelay = Random.Range(2f, 4f);
                     yield return new WaitForSeconds(fastDelay);
                 }
             }
             else
             {
                 PersonEnter();
-                float slowDelay = Random.Range(4f, 6f);
+                float slowDelay = Random.Range(6f, 10f);
                 yield return new WaitForSeconds(slowDelay);
                 if (Random.value > 0.7f)
                 {

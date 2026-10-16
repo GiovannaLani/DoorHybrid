@@ -7,7 +7,7 @@ public class Person : MonoBehaviour
 {
     public bool isMoving;
     public GameObject door;
-    private float speed = 4f;
+    private float speed = 2.5f;
     public Animator animator;
     public GroupController groupController;
     private bool isFalling;
@@ -18,9 +18,14 @@ public class Person : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+    public void setSpeed(float speed)
+    {
+        this.speed = speed;
+    }
+
     void Update()
     {
-        if (transform.position.x < -40 && canDestroy)
+        if (transform.position.x < -25 && canDestroy)
         {
             Destroy(gameObject);
         }
